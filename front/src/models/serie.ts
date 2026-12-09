@@ -26,7 +26,15 @@ const serie = z.object({
 	aliases: z.array(z.string()),
 	tags: z.array(z.string()),
 	description: z.string().nullable(),
+	/*
+	<block
+		name="serie-status"
+		same-as="api/src/models/serie.ts:serie-status"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	status: z.enum(["unknown", "finished", "airing", "planned"]),
+	// </block>
 	rating: z.record(z.string(), z.number().int().gte(0).lte(100)),
 	startAir: zdate().nullable(),
 	endAir: zdate().nullable(),
@@ -50,6 +58,13 @@ const serie = z.object({
 	studios: z.array(Studio.parser).optional(),
 	watchStatus: z
 		.object({
+			/*
+			<block
+				name="watchlist-status"
+				same-as="api/src/models/watchlist.ts:watchlist-status"
+				same-as-pattern='"(?P<value>[^"]+)"'
+			>
+			*/
 			status: z.enum([
 				"completed",
 				"watching",
@@ -57,6 +72,7 @@ const serie = z.object({
 				"dropped",
 				"planned",
 			]),
+			// </block>
 			score: z.number().int().gte(0).lte(100).nullable(),
 			startedAt: zdate().nullable(),
 			completedAt: zdate().nullable(),

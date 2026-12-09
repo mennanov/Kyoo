@@ -1,0 +1,106 @@
+# Virtual blocks for files that cannot hold comments (JSON), auto-generated files,
+# and multi-file glob/symbol targets. Code-level contracts live inline as `<block>` comments.
+
+# ---------------------------------------------------------------------------
+# Translations (JSON cannot hold comments; translations.compile.ts is generated)
+# ---------------------------------------------------------------------------
+
+# Every locale file's leaf keys must be a subset of en.json (catches dead/typo keys across all 23 locales).
+[[block]]
+target = 'front/public/translations/*.json'
+name = 'translation-keys'
+same-as = 'front/public/translations/en.json'
+same-as-symbols = 'paths'
+same-as-mode = 'subset'
+
+# JSON genre keys (`science-fiction`) must match Python Genre enum members (`SCIENCE_FICTION`).
+[[block]]
+target = 'front/public/translations/en.json#/genres'
+name = 'genre-translations'
+same-as = 'scanner/scanner/models/genre.py#/Genre'
+same-as-symbols = 'paths'
+same-as-format = 'identifier'
+
+# JSON staff-kind keys must match Python Role enum members.
+[[block]]
+target = 'front/public/translations/en.json#/show/staff-kind'
+name = 'staff-role-translations'
+same-as = 'scanner/scanner/models/staff.py#/Role'
+same-as-symbols = 'paths'
+same-as-format = 'identifier'
+
+# Watchlist status labels and mark-as action labels must cover the exact same keys.
+[[block]]
+target = 'front/public/translations/en.json#/show/watchlistStatus'
+name = 'watchlist-translations'
+same-as = 'front/public/translations/en.json#/show/watchlistMark'
+same-as-symbols = 'paths'
+
+[[block]]
+target = 'api/src/models/watchlist.ts'
+target-pattern = '(?s)export const WatchlistStatus = t\.UnionEnum\(\[(?P<value>[^\]]+)\]\)'
+name = 'watchlist-status-i18n'
+same-as = 'front/public/translations/en.json#/show/watchlistStatus'
+same-as-mode = 'subset'
+same-as-pattern = '^\s*"(?P<value>[^"]+)"(?:,?$|\s*:\s*")'
+
+[[block]]
+target = 'front/src/providers/translations.compile.ts#/supportedLanguages'
+name = 'supported-languages'
+same-as-paths = 'front/public/translations/*.json'
+same-as-pattern = '(?:/|")(?P<value>[^/".]+)(?:\.json|")'
+
+# ---------------------------------------------------------------------------
+# Swagger struct tag (single inline tag value)
+# ---------------------------------------------------------------------------
+
+[[block]]
+target = 'auth/apikey.go'
+target-pattern = 'Kind\s+string\s+`[^`]*enums:"(?P<value>[^"]+)"'
+name = 'apikey-kinds'
+same-as-pattern = '(?P<value>[^,\s]+)'
+
+# ---------------------------------------------------------------------------
+# Infrastructure & Container Parity (globs & Dockerfile/Compose symbols)
+# ---------------------------------------------------------------------------
+
+[[block]]
+target = 'docker-compose*.yml#/services/transcoder-vaapi/environment'
+name = 'compose-vaapi-renderer'
+same-as = 'transcoder/src/hwaccel.go:vaapi-renderer'
+same-as-pattern = 'GOCODER_[A-Z]+_RENDERER'
+
+[[block]]
+target = 'docker-compose*.yml#/services/transcoder-qsv/environment'
+name = 'compose-qsv-renderer'
+same-as = 'transcoder/src/hwaccel.go:qsv-renderer'
+same-as-pattern = 'GOCODER_[A-Z]+_RENDERER'
+
+[[block]]
+target = 'docker-compose.yml#/services/traefik/image'
+name = 'traefik-image'
+same-as = 'docker-compose.dev.yml#/services/traefik/image'
+
+[[block]]
+target = 'docker-compose.yml#/services/postgres/image'
+name = 'postgres-image'
+same-as = 'docker-compose.dev.yml#/services/postgres/image'
+
+[[block]]
+target = 'auth/Dockerfile#/0'
+name = 'go-version'
+same-as = [
+  'auth/Dockerfile.dev#/0',
+  'transcoder/Dockerfile',
+  'transcoder/Dockerfile.dev',
+]
+same-as-pattern = 'golang:(?P<value>[\d.]+)'
+
+[[block]]
+target = 'transcoder/Dockerfile#/0'
+name = 'ffmpeg-version'
+same-as = [
+  'transcoder/Dockerfile#/1',
+  'transcoder/Dockerfile.dev#/0',
+]
+same-as-pattern = 'ghcr\.io/zoriya/ffmpeg:(?P<value>v[\d.]+)'

@@ -41,7 +41,15 @@ const apiKey = z
 		claims: z.looseObject({
 			permissions: z.array(z.string()).default([]),
 		}),
+		/*
+		<block
+			name="apikey-kinds"
+			same-as="auth/apikey.go:apikey-kinds"
+			same-as-pattern='"(?P<value>[^"]+)"'
+		>
+		*/
 		kind: z.enum(["custom", "env", "lazy"]),
+		// </block>
 		// only answered when the key is created
 		token: z.string().optional(),
 	})
@@ -61,6 +69,17 @@ class ApiKey extends EntityMixin(typed<z.infer<typeof apiKey>>(class {}), {
 	}
 }
 
+/*
+<block
+	name="permissions"
+	same-as="
+		front/src/ui/admin/users.tsx:permissions,
+		.env.example#/FIRST_USER_CLAIMS,
+		chart/values.yaml#/kyoo/auth/firstUserClaims
+	"
+	same-as-pattern='"(?P<value>[\w-]+\.[\w-]+)"'
+>
+*/
 const permissions = [
 	"users.read",
 	"users.write",
@@ -75,6 +94,7 @@ const permissions = [
 	"scanner.search",
 	"scanner.add",
 ];
+// </block>
 
 const formatDate = (date: Date) => {
 	return `${date.toLocaleDateString()} ${date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;

@@ -18,7 +18,18 @@ import { Original } from "./utils/original";
 import { EmbeddedVideo } from "./video";
 import { MovieWatchStatus } from "./watchlist";
 
+/*
+<block
+	name="movie-status"
+	same-as="
+		front/src/models/movie.ts:movie-status,
+		scanner/scanner/models/movie.py#/MovieStatus
+	"
+	same-as-pattern='"(?P<value>[^"]+)"'
+>
+*/
 export const MovieStatus = t.UnionEnum(["unknown", "finished", "planned"]);
+// </block>
 export type MovieStatus = typeof MovieStatus.static;
 
 const BaseMovie = t.Object({

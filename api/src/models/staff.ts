@@ -11,6 +11,16 @@ export type Character = typeof Character.static;
 
 export const Role = t.Object({
 	id: t.String({ format: "uuid" }),
+	/*
+	<block
+		name="staff-roles"
+		same-as="
+			front/src/models/staff.ts:staff-roles,
+			scanner/scanner/models/staff.py#/Role
+		"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	kind: t.UnionEnum([
 		"actor",
 		"director",
@@ -20,6 +30,7 @@ export const Role = t.Object({
 		"crew",
 		"other",
 	]),
+	// </block>
 	character: t.Nullable(Character),
 });
 export type Role = typeof Role.static;

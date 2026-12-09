@@ -31,6 +31,13 @@ export class Staff extends EntityMixin(typed<z.infer<typeof staff>>(class {}), {
 
 const role = z.object({
 	id: z.string(),
+	/*
+	<block
+		name="staff-roles"
+		same-as="api/src/models/staff.ts:staff-roles"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	kind: z.enum([
 		"actor",
 		"director",
@@ -40,6 +47,7 @@ const role = z.object({
 		"crew",
 		"other",
 	]),
+	// </block>
 	character: character.nullable(),
 	staff: Staff.parser.optional(),
 	show: Show.parser.optional(),

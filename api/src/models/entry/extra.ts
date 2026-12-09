@@ -6,6 +6,16 @@ import { DbMetadata, SeedImage } from "../utils";
 import { Resource } from "../utils/resource";
 import { BaseEntry } from "./base-entry";
 
+/*
+<block
+	name="extra-kinds"
+	same-as="
+		front/src/models/extra.ts:extra-kinds,
+		scanner/scanner/models/extra.py#/ExtraKind
+	"
+	same-as-pattern='"(?P<value>[^"]+)"'
+>
+*/
 export const ExtraType = t.UnionEnum([
 	"other",
 	"trailer",
@@ -14,6 +24,7 @@ export const ExtraType = t.UnionEnum([
 	"deleted-scene",
 	"blooper",
 ]);
+// </block>
 export type ExtraType = typeof ExtraType.static;
 
 export const BaseExtra = t.Composite(

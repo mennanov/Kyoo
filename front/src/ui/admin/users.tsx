@@ -64,6 +64,13 @@ const UserRow = ({
 				action === "verify"
 					? { verified: true }
 					: {
+							/*
+							<block
+								name="permissions"
+								same-as="front/src/ui/admin/apikeys.tsx:permissions"
+								same-as-pattern='"(?P<value>[\w-]+\.[\w-]+)"'
+							>
+							*/
 							permissions: [
 								"users.read",
 								"users.write",
@@ -78,6 +85,7 @@ const UserRow = ({
 								"scanner.search",
 								"scanner.add",
 							],
+							// </block>
 						},
 		},
 		schema: User,

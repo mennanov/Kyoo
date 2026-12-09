@@ -78,7 +78,15 @@ const scanRequest = z.object({
 	kind: z.enum(["episode", "movie"]),
 	title: z.string(),
 	year: z.int().nullable(),
+	/*
+	<block
+		name="scan-request-status"
+		same-as="scanner/scanner/models/request.py:scan-request-status"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	status: z.enum(["pending", "running", "failed"]),
+	// </block>
 	error: z
 		.object({
 			title: z.string(),

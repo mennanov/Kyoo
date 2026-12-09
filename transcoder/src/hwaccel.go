@@ -43,7 +43,9 @@ func DetectHardwareAccel() HwAccelT {
 			Name: name,
 			DecodeFlags: []string{
 				"-hwaccel", "vaapi",
+				// <block name="vaapi-renderer" same-as-pattern='GOCODER_[A-Z]+_RENDERER'>
 				"-vaapi_device", GetEnvOr("GOCODER_VAAPI_RENDERER", "/dev/dri/renderD128"),
+				// </block>
 				"-hwaccel_output_format", "vaapi",
 			},
 			EncodeFlags: []string{
@@ -78,7 +80,9 @@ func DetectHardwareAccel() HwAccelT {
 			Name: name,
 			DecodeFlags: []string{
 				"-hwaccel", "qsv",
+				// <block name="qsv-renderer" same-as-pattern='GOCODER_[A-Z]+_RENDERER'>
 				"-qsv_device", GetEnvOr("GOCODER_QSV_RENDERER", "/dev/dri/renderD128"),
+				// </block>
 				"-hwaccel_output_format", "qsv",
 			},
 			EncodeFlags: []string{

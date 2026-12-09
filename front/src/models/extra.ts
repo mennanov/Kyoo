@@ -3,6 +3,13 @@ import { KImage } from "./utils/images";
 import { zdate } from "./utils/utils";
 
 export const Extra = z.object({
+	/*
+	<block
+		name="extra-kinds"
+		same-as="api/src/models/entry/extra.ts:extra-kinds"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	kind: z.enum([
 		"other",
 		"trailer",
@@ -11,6 +18,7 @@ export const Extra = z.object({
 		"deleted-scene",
 		"blooper",
 	]),
+	// </block>
 	id: z.string(),
 	slug: z.string(),
 	name: z.string(),

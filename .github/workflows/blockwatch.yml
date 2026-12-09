@@ -1,0 +1,19 @@
+name: blockwatch
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+  # Optional: enables posting and updating a sticky summary comment on pull requests.
+  # Without it, blockwatch still reports violations via the workflow check run.
+  pull-requests: write
+
+jobs:
+  blockwatch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: mennanov/blockwatch-action@v1.2.9

@@ -1,5 +1,12 @@
 import z from "zod/v4";
 
+/*
+<block
+	name="genres"
+	same-as="api/src/models/utils/genres.ts:genres"
+	same-as-pattern='"(?P<value>[^"]+)"'
+>
+*/
 export const Genre = z.enum([
 	"action",
 	"adventure",
@@ -25,4 +32,5 @@ export const Genre = z.enum([
 	"soap",
 	"talk",
 ]);
+// </block>
 export type Genre = z.infer<typeof Genre>;

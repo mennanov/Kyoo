@@ -1,7 +1,15 @@
 import { t } from "elysia";
 import { Image } from "../utils/image";
 
+/*
+<block
+	name="entry-content"
+	same-as="front/src/models/entry.ts:entry-content"
+	same-as-pattern='"(?P<value>[^"]+)"'
+>
+*/
 export const EntryContent = t.UnionEnum(["story", "recap", "filler", "ova"]);
+// </block>
 
 export const BaseEntry = () =>
 	t.Object({
