@@ -19,12 +19,23 @@ import {
 import { Original } from "./utils/original";
 import { SerieWatchStatus } from "./watchlist";
 
+/*
+<block
+	name="serie-status"
+	same-as="
+		front/src/models/serie.ts:serie-status,
+		scanner/scanner/models/serie.py#/SerieStatus
+	"
+	same-as-pattern='"(?P<value>[^"]+)"'
+>
+*/
 export const SerieStatus = t.UnionEnum([
 	"unknown",
 	"finished",
 	"airing",
 	"planned",
 ]);
+// </block>
 export type SerieStatus = typeof SerieStatus.static;
 
 const BaseSerie = t.Object({

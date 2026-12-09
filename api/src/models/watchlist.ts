@@ -1,5 +1,15 @@
 import { t } from "elysia";
 
+/*
+<block
+	name="watchlist-status"
+	same-as="
+		front/src/models/movie.ts:watchlist-status,
+		front/src/models/serie.ts:watchlist-status
+	"
+	same-as-pattern='"(?P<value>[^"]+)"'
+>
+*/
 export const WatchlistStatus = t.UnionEnum([
 	"completed",
 	"watching",
@@ -7,6 +17,7 @@ export const WatchlistStatus = t.UnionEnum([
 	"dropped",
 	"planned",
 ]);
+// </block>
 export type WatchlistStatus = typeof WatchlistStatus.static;
 
 export const SerieWatchStatus = t.Object({

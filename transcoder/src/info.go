@@ -165,6 +165,15 @@ type Chapter struct {
 
 type ChapterType string
 
+/*
+<block
+
+	name="chapter-types"
+	same-as="front/src/models/video-info.ts:chapter-types"
+	same-as-pattern='"(?P<value>[^"]+)"'
+
+>
+*/
 const (
 	Content ChapterType = "content"
 	Recap   ChapterType = "recap"
@@ -172,6 +181,8 @@ const (
 	Credits ChapterType = "credits"
 	Preview ChapterType = "preview"
 )
+
+// </block>
 
 // regex stolen from https://github.com/intro-skipper/intro-skipper/wiki/Chapter-Detection-Patterns
 var chapterTypePatterns = []struct {

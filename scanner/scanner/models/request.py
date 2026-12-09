@@ -35,11 +35,17 @@ class RequestRet(Model):
 	kind: Literal["episode", "movie"]
 	title: str
 	year: int | None
+	# <block
+	#   name="scan-request-status"
+	#   same-as="front/src/models/video.ts:scan-request-status"
+	#   same-as-pattern='"(?P<value>[^"]+)"'
+	# >
 	status: Literal[
 		"pending",
 		"running",
 		"failed",
 	]
+	# </block>
 	videos: list[str]
 	error: dict[str, Any] | None
 	started_at: datetime | None

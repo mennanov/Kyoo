@@ -25,7 +25,15 @@ const movie = z.object({
 	aliases: z.array(z.string()),
 	tags: z.array(z.string()),
 	description: z.string().nullable(),
+	/*
+	<block
+		name="movie-status"
+		same-as="api/src/models/movie.ts:movie-status"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	status: z.enum(["unknown", "finished", "planned"]),
+	// </block>
 	rating: z.record(z.string(), z.number().int().gte(0).lte(100)),
 	runtime: z.number().int().nullable(),
 	airDate: zdate().nullable(),
@@ -59,6 +67,13 @@ const movie = z.object({
 		.optional(),
 	watchStatus: z
 		.object({
+			/*
+			<block
+				name="watchlist-status"
+				same-as="api/src/models/watchlist.ts:watchlist-status"
+				same-as-pattern='"(?P<value>[^"]+)"'
+			>
+			*/
 			status: z.enum([
 				"completed",
 				"watching",
@@ -66,6 +81,7 @@ const movie = z.object({
 				"dropped",
 				"planned",
 			]),
+			// </block>
 			score: z.number().int().gte(0).lte(100).nullable(),
 			completedAt: zdate().nullable(),
 			percent: z.number().int().gte(0).lte(100),

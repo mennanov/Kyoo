@@ -66,7 +66,15 @@ export const Chapter = z.object({
 	// in seconds
 	endTime: z.number(),
 	name: z.string(),
+	/*
+	<block
+		name="chapter-types"
+		same-as="transcoder/src/info.go:chapter-types"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	type: z.enum(["content", "recap", "intro", "credits", "preview"]),
+	// </block>
 	firstAppearance: z.boolean().optional(),
 	matchAccuracy: z.number().optional(),
 });

@@ -15,7 +15,15 @@ const base = z.object({
 	runtime: z.number().nullable(),
 	thumbnail: KImage.nullable(),
 
+	/*
+	<block
+		name="entry-content"
+		same-as="api/src/models/entry/base-entry.ts:entry-content"
+		same-as-pattern='"(?P<value>[^"]+)"'
+	>
+	*/
 	content: z.enum(["story", "recap", "filler", "ova"]),
+	// </block>
 
 	createdAt: zdate(),
 	updatedAt: zdate(),

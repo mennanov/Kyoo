@@ -1,5 +1,15 @@
 import { t } from "elysia";
 
+/*
+<block
+	name="genres"
+	same-as="
+		front/src/models/utils/genre.ts:genres,
+		scanner/scanner/models/genre.py#/Genre
+	"
+	same-as-pattern='"(?P<value>[^"]+)"'
+>
+*/
 export const Genre = t.UnionEnum([
 	"action",
 	"adventure",
@@ -25,4 +35,5 @@ export const Genre = t.UnionEnum([
 	"soap",
 	"talk",
 ]);
+// </block>
 export type Genre = typeof Genre.static;
